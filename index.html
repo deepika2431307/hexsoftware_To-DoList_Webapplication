@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>daily planner </title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="main-container">
+
+  <header>
+    <div class="toptext">✦ Daily Planner</div>
+    <h1>Task<span>o</span></h1>
+    <p class="subtitle">Stay focused. Get things done.</p>
+  </header>
+
+  <div class="taskStats">
+    <div class="statbox">
+      <span class="total coloured-dot"></span> <span id="totalTasks">0</span> Total</div>
+    <div class="statbox">
+      <span class="done coloured-dot"></span> <span id="doneTasks">0</span> Done</div>
+    <div class="statbox">
+      <span class="pending coloured-dot"></span> <span id="leftTasks">0</span> Left</div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+  </div>
+
+  <div class="inputBox">
+
+    <div class="inputLine">
+      <input id="task-input" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off"/>
+
+      <button class="btn-add" id="add-btn" title="Add task">+</button>
+    </div>
+
+    <div class="categoryBox">
+      <button class="category-btn active" data-cat="Personal">Personal</button>
+      <button class="category-btn" data-cat="Work">Work</button>
+      <button class="category-btn" data-cat="Health">Health</button>
+      <button class="category-btn" data-cat="Shopping">Shopping</button>
+      <button class="category-btn" data-cat="Other">Other</button>
+      <button class="category-btn" data-cat="High" style="color:#ff6b6b">🔴 High</button>
+    </div>
+
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="active">Active</button>
+    <button class="filter-btn" data-filter="done">Completed</button>
+
+    <button class="clear-btn" id="clear-done">Clear done</button>
+  </div>
+
+  <div class="task-list" id="task-list"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- JavaScript File -->
+<script src="script.js"></script>
+
+</body>
+</html>
